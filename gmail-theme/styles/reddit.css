@@ -1,0 +1,214 @@
+/* ============================================================================
+   Hart Midnight Neon — Theme for Reddit (www.reddit.com, sh.reddit.com, old.reddit.com)
+   Scoped to html[data-ah-service="reddit"]
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. Modern Reddit (Shreddit) Design Token Overrides
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]),
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]).theme-dark,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]).theme-light,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) shreddit-app {
+  --color-neutral-background: #080d1a !important;
+  --color-neutral-background-strong: #0f172b !important;
+  --color-neutral-background-medium: #0c1324 !important;
+  --color-neutral-background-weak: #0f172b !important;
+  --color-neutral-background-hover: #1d2e52 !important;
+  --color-neutral-background-selected: #16223d !important;
+  --color-neutral-background-container: #0f172b !important;
+  --color-neutral-background-container-strong: #16223d !important;
+  --color-neutral-background-gilded: #16223d !important;
+  --color-neutral-content: #cedbf0 !important;
+  --color-neutral-content-strong: #eef4ff !important;
+  --color-neutral-content-weak: #93a7c8 !important;
+  --color-neutral-content-disabled: #526582 !important;
+  --color-neutral-border: #1e3156 !important;
+  --color-neutral-border-weak: rgba(147, 167, 200, 0.16) !important;
+  --color-neutral-border-medium: #263c66 !important;
+  --color-neutral-border-strong: #2f4a7d !important;
+  --color-secondary-background: #16223d !important;
+  --color-secondary-background-hover: #1d2e52 !important;
+  --color-secondary-background-selected: #1d2e52 !important;
+  --color-secondary-plain: #cedbf0 !important;
+  --color-secondary-plain-hover: #00d9ff !important;
+  --color-primary-background: #00b8e6 !important;
+  --color-primary-background-hover: #00d9ff !important;
+  --color-primary-onBackground: #041322 !important;
+  --color-brand-background: #ff2a85 !important;
+  --color-brand-background-hover: #ff4fa0 !important;
+  --color-a-default: #00d9ff !important;
+  --color-a-hover: #4de8ff !important;
+  --color-a-visited: #ff85bc !important;
+  --color-upvote-content: #ff2a85 !important;
+  --color-upvote-background: #ff2a85 !important;
+  --color-downvote-content: #00d9ff !important;
+  --color-downvote-background: #00d9ff !important;
+  --color-tone-1: #eef4ff !important;
+  --color-tone-2: #cedbf0 !important;
+  --color-tone-3: #93a7c8 !important;
+  --color-tone-4: #1e3156 !important;
+  --color-tone-5: #16223d !important;
+  --color-tone-6: #0f172b !important;
+  --color-tone-7: #080d1a !important;
+  --shreddit-content-background: #080d1a !important;
+  --shreddit-header-background: #070b17 !important;
+  color-scheme: dark !important;
+}
+
+/* Base Canvas */
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]),
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) shreddit-app,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) #main-content,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .subgrid-container {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Top Header Bar with Signature 2px Cyan -> Cobalt -> Magenta Spectrum Hairline */
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) reddit-header-large,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) reddit-header-small,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) header.v2,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) header[role="banner"],
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) #header {
+  background-color: var(--ah-header-solid) !important;
+  border-bottom: none !important;
+  position: sticky;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) reddit-header-large::after,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) reddit-header-small::after,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) #header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ah-spectrum);
+  box-shadow: 0 1px 12px rgba(0, 217, 255, 0.35);
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Left & Right Sidebars */
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) #left-sidebar-container,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) left-nav-top-section,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) reddit-sidebar-nav,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) #right-sidebar-container,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) aside {
+  background-color: var(--ah-header-solid) !important;
+  border-color: var(--ah-border) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+/* Post Cards, Feed Articles & Right Sidebar Widgets */
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) shreddit-post,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) article.w-full,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) #right-sidebar-container > aside,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .community-highlight-card,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) shreddit-comment-composer {
+  background-color: var(--ah-surface) !important;
+  border-color: var(--ah-border) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) shreddit-post:hover {
+  background-color: #131e38 !important;
+}
+
+/* Post Titles & Comment Text */
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) shreddit-post h1,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) shreddit-post a[slot="title"],
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) [slot="title"] {
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) shreddit-comment [slot="comment"],
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) shreddit-post .md,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .md p {
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .md a {
+  color: var(--ah-cyan) !important;
+}
+
+/* Inputs, Search & Comment Boxes */
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) input[type="search"],
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) input[type="text"],
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) textarea {
+  background-color: var(--ah-surface-alt) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+  caret-color: var(--ah-cyan) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Old Reddit (old.reddit.com) Support
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) #sr-header-area {
+  background-color: var(--ah-header-solid) !important;
+  border-bottom: 1px solid var(--ah-border) !important;
+  color: var(--ah-muted) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) #sr-header-area a {
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) #header-bottom-left,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) #header-bottom-right {
+  background-color: var(--ah-header-solid) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .tabmenu li a {
+  background-color: var(--ah-surface-alt) !important;
+  color: var(--ah-text-soft) !important;
+  border-color: var(--ah-border) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .tabmenu li.selected a {
+  background: var(--ah-cta-grad) !important;
+  color: #ffffff !important;
+  border-color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .side,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .link,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .comment,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .linkinfo,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .titlebox,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .sidecontentbox .content {
+  background-color: var(--ah-surface) !important;
+  border-color: var(--ah-border) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .thing .title a.title {
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .thing .title a.title:visited {
+  color: var(--ah-magenta-ink) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .tagline,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .flat-list li a {
+  color: var(--ah-muted) !important;
+}
+
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .tagline a.author,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) .tagline a.subreddit {
+  color: var(--ah-cyan) !important;
+}
+
+/* Protect media completely */
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) img,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) video,
+html[data-ah-service="reddit"]:not([data-ah-theme="off"]) canvas {
+  filter: none !important;
+}

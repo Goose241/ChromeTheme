@@ -1,0 +1,609 @@
+/* ============================================================================
+   allenhart.com — Midnight Neon Theme for Gmail (mail.google.com)
+   Scoped to html[data-ah-service="gmail"] + integrated Chat/Meet shell fixes
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. Base Viewport & Ambient Midnight Canvas
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]),
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .wl,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkL,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.a98.iY,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.a98,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .bkK,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .byY,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAy {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text) !important;
+  font-family: var(--ah-sans);
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-glow="subtle"]) body {
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(0, 217, 255, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 22%, rgba(255, 42, 133, 0.08), transparent 36%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Prevent white seams around embedded Chat, Meet & Companion iframes and floating chat dock */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) iframe {
+  background-color: var(--ah-surface) !important;
+  color-scheme: dark;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .dw .AD,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .dw .nH.Hd,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .dw .HM,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .dw .no .nH.nn,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .dw [role="dialog"] {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+}
+
+/* Integrated Mail / Chat / Spaces / Meet Left App Rail inside Gmail */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aeN.WR.baA,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .baA,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .XU,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .Yh,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .a7M,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .a7O,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .a7P,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .a7Q {
+  background-color: var(--ah-header-solid) !important;
+  color: var(--ah-text-soft) !important;
+  border-color: var(--ah-border) !important;
+}
+
+/* Integrated Chat / Meet Host Wrappers inside Gmail DOM (non-iframe panels) */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.a98 .nH,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .a98,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAu,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.aqk.aql,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.oy8Mbf,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .oy8Mbf,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .Bl,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aKh,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .X9rihb,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .bJy,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .by7,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .by8,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aBA,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aBB {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Integrated Meet/Chat Landing View directly inside Gmail DOM (#calls / #meet / #chat) */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK [role="region"],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK c-wiz,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK [role="listitem"],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) [role="log"],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) [data-message-id] {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK [role="textbox"],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK [role="textbox"]:focus,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK [contenteditable="true"],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK [contenteditable="true"]:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Fix Gmail search box dropdown borders inside expanded form[role="search"] */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gb_ue,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gb_we,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gb_Bf,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gb_Ef {
+  border-radius: 24px !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK h1,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK h2,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK h3,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK p,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK label {
+  color: var(--ah-text) !important;
+}
+
+/* Search Dropdown & Filter Chips */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gssb_c,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gssb_e,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gssb_m {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gssb_i {
+  background-color: var(--ah-surface-hover) !important;
+  color: var(--ah-cyan) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Left Navigation Sidebar & Compose CTA
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aeN,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aeN.WR,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAw,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aqn,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) [role="navigation"] {
+  background-color: transparent !important;
+  color: var(--ah-text-soft) !important;
+}
+
+/* Compose Button — matches allenhart.com .hero-btn primary cyan->cobalt CTA */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .T-I.T-I-KE.L3 {
+  background: var(--ah-cta-grad) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(77, 232, 255, 0.45) !important;
+  border-radius: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: var(--ah-glow-cyan) !important;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .T-I.T-I-KE.L3:hover {
+  background: var(--ah-active-grad) !important;
+  box-shadow: 0 0 22px rgba(0, 217, 255, 0.35), 0 0 16px rgba(255, 42, 133, 0.28) !important;
+  transform: translateY(-1px);
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .T-I.T-I-KE.L3::before {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Sidebar Nav Items */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TN {
+  border-radius: 0 999px 999px 0 !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO .nU > .n0,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO .nU,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aim a,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .byl .n0,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .n6 span {
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO:hover,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO.NQ {
+  background-color: var(--ah-cyan-soft) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO:hover .n0,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO.NQ .n0 {
+  color: var(--ah-cyan-light) !important;
+}
+
+/* Active Folder Pill (e.g. Inbox) */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO.nZ,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aim.ain .TO,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nZ > .TN {
+  background: linear-gradient(90deg, rgba(0, 217, 255, 0.22) 0%, rgba(59, 130, 246, 0.22) 60%, rgba(255, 42, 133, 0.20) 100%) !important;
+  box-shadow: inset 3px 0 0 var(--ah-cyan) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO.nZ .n0,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aim.ain .n0,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO.nZ .bsU {
+  color: var(--ah-text) !important;
+  font-weight: 700 !important;
+}
+
+/* Unread Count Badges in Sidebar */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .bsU {
+  color: var(--ah-cyan) !important;
+  font-weight: 600 !important;
+}
+
+/* Sidebar Section Labels ("Labels", "Chat", "Spaces", "Meet") */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAw .aAu,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TK .aAv,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAv,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAw [role="heading"] {
+  color: var(--ah-muted) !important;
+  letter-spacing: 0.04em;
+}
+
+/* Lighten dark monochrome sidebar icons cleanly */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aeN .qj,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aeN .aHS-bnt .qj,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAw .J-Ke-I,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .baA .XU::before {
+  filter: brightness(0) invert(0.88) sepia(0.18) saturate(1.4) hue-rotate(175deg);
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .TO.nZ .qj,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aim.ain .qj {
+  filter: brightness(0) invert(0.82) sepia(1) saturate(5) hue-rotate(155deg);
+}
+
+/* ----------------------------------------------------------------------------
+   3. Main Inbox Card, Action Toolbar & Category Tabs
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK > .nH,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) [role="main"] {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.bkK {
+  border: 1px solid var(--ah-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Action Toolbar above list / message */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .G-atb,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aqK,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aeH {
+  background-color: var(--ah-surface) !important;
+  border-bottom: 1px solid var(--ah-border) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .G-atb .asa,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .G-atb .T-I-J3,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .G-atb .G-asx {
+  filter: brightness(0) invert(0.85) sepia(0.25) saturate(2) hue-rotate(165deg);
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .G-atb .T-I:hover .asa,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .G-atb .T-I:hover .T-I-J3 {
+  filter: brightness(0) invert(0.82) sepia(1) saturate(6) hue-rotate(152deg);
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .Dj,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .ts {
+  color: var(--ah-muted) !important;
+}
+
+/* Category Tabs */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aKh,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) [role="tablist"] {
+  background-color: var(--ah-surface) !important;
+  border-bottom: 1px solid var(--ah-border) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAy,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) [role="tab"] {
+  background-color: transparent !important;
+  color: var(--ah-muted) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAy:hover,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) [role="tab"]:hover {
+  background-color: var(--ah-surface-hover) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAy.J-KU-KO,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) [role="tab"][aria-selected="true"] {
+  color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aAy.J-KU-KO::before,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) [role="tab"][aria-selected="true"]::before {
+  background: var(--ah-spectrum) !important;
+  height: 3px !important;
+}
+
+/* ----------------------------------------------------------------------------
+   4. Inbox Email Rows (Unread / Read / Selected / Hover)
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .UI,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .Cp,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) table.F.cf.zt {
+  background-color: var(--ah-surface-read) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA {
+  background-color: var(--ah-surface-read) !important;
+  color: var(--ah-text-soft) !important;
+  box-shadow: inset 0 -1px 0 var(--ah-border-subtle) !important;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.yO {
+  background-color: var(--ah-surface-read) !important;
+  color: var(--ah-muted) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.yO .yX,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.yO .bog,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.yO .bA4 span {
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.yO .y2,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.yO .xW {
+  color: var(--ah-muted) !important;
+}
+
+/* Unread Row */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.zE {
+  background-color: var(--ah-surface-unread) !important;
+  color: var(--ah-text) !important;
+  box-shadow:
+    inset 3px 0 0 var(--ah-cyan),
+    inset 0 -1px 0 var(--ah-border) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.zE .yX,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.zE .bog,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.zE .bA4 span,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.zE .xW {
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.zE .y2 {
+  color: var(--ah-text-soft) !important;
+}
+
+/* Selected Row */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA.x7,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA[aria-selected="true"] {
+  background-color: rgba(255, 42, 133, 0.16) !important;
+  box-shadow:
+    inset 3px 0 0 var(--ah-magenta),
+    inset 0 -1px 0 rgba(255, 42, 133, 0.35) !important;
+}
+
+/* Hover Row */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA:hover {
+  background-color: var(--ah-surface-hover) !important;
+  box-shadow:
+    inset 3px 0 0 var(--ah-cyan-light),
+    inset 0 -1px 0 rgba(0, 217, 255, 0.28) !important;
+  z-index: 2;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA .bqX,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) tr.zA .brq {
+  filter: brightness(0) invert(0.86) sepia(0.2) saturate(2) hue-rotate(165deg);
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .av,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .ar.as {
+  border-radius: 999px !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .brc {
+  background-color: var(--ah-surface-alt) !important;
+  border: 1px solid var(--ah-border) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .brc:hover {
+  border-color: var(--ah-cyan) !important;
+  color: var(--ah-cyan) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   5. Opened Email Thread View & 3-Mode Reading Body
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.if,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.aHU,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .adn,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gs,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .ha,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gE.iv.gt,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .hx,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .h7 {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) h2.hP {
+  font-family: var(--ah-serif) !important;
+  color: var(--ah-text) !important;
+  letter-spacing: -0.01em;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .gD {
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .go,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .g3,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .hb,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .g2 {
+  color: var(--ah-muted) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .kv .Bk .G2,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .kQ .Bk .G2 {
+  background-color: var(--ah-surface-read) !important;
+  border-color: var(--ah-border) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .amn .ams {
+  background-color: var(--ah-surface-alt) !important;
+  color: var(--ah-text) !important;
+  border: 1px solid var(--ah-border) !important;
+  border-radius: 999px !important;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .amn .ams:hover {
+  background-color: var(--ah-surface-hover) !important;
+  border-color: var(--ah-cyan) !important;
+  color: var(--ah-cyan) !important;
+}
+
+/* Email Body Mode A: "midnight" — convert white email tables/wrappers cleanly to midnight navy */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .ii.gt {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="#ffffff" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="#fff" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="white" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="#fafafa" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="#f9f9f9" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="#f8f8f8" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="#f8f9fa" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="#f5f5f5" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="#f4f4f4" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="#f0f0f0" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [bgcolor="#eeeeee" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [style*="background-color:#fff" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [style*="background-color: #fff" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [style*="background-color:white" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [style*="background-color: white" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [style*="background:#fff" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [style*="background: #fff" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [style*="background:white" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [style*="background: white" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [style*="rgb(255, 255, 255)" i],
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s [style*="rgb(255,255,255)" i] {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s a {
+  color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]):not([data-ah-body="crisp"]):not([data-ah-body="adaptive"]) .a3s blockquote {
+  border-left: 2px solid var(--ah-cyan) !important;
+  color: var(--ah-muted) !important;
+}
+
+/* Email Body Mode B: "crisp" */
+html[data-ah-service="gmail"][data-ah-body="crisp"]:not([data-ah-theme="off"]) .ii.gt {
+  background-color: #f3f7fd !important;
+  color: #0f172a !important;
+  padding: 20px 24px !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--ah-border) !important;
+  margin-top: 8px !important;
+  color-scheme: light !important;
+}
+
+html[data-ah-service="gmail"][data-ah-body="crisp"]:not([data-ah-theme="off"]) .ii.gt .a3s {
+  color: #0f172a !important;
+}
+
+/* Email Body Mode C: "adaptive" */
+html[data-ah-service="gmail"][data-ah-body="adaptive"]:not([data-ah-theme="off"]) .ii.gt {
+  background-color: #f5f7fc !important;
+  filter: invert(0.92) hue-rotate(180deg);
+  padding: 18px 22px !important;
+  border-radius: 14px !important;
+  margin-top: 8px !important;
+}
+
+html[data-ah-service="gmail"][data-ah-body="adaptive"]:not([data-ah-theme="off"]) .ii.gt img,
+html[data-ah-service="gmail"][data-ah-body="adaptive"]:not([data-ah-theme="off"]) .ii.gt video,
+html[data-ah-service="gmail"][data-ah-body="adaptive"]:not([data-ah-theme="off"]) .ii.gt picture,
+html[data-ah-service="gmail"][data-ah-body="adaptive"]:not([data-ah-theme="off"]) .ii.gt svg {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ----------------------------------------------------------------------------
+   6. Compose Window, Companion Rail & Footer
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .AD,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .M9,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.Hd,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .ip.iq,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .HM .IG {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .nH.Hd {
+  border: 1px solid var(--ah-border) !important;
+  border-radius: 14px 14px 0 0 !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), var(--ah-glow-cyan) !important;
+  overflow: hidden;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aYF,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .Hy .m,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .Hm {
+  background-color: var(--ah-header-solid) !important;
+  color: var(--ah-text) !important;
+  border-bottom: 1px solid var(--ah-border) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aoD,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aoT,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .vO,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .Am.Al.editable,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .LW-avf {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  caret-color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aoD.hl,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aoD.az6 {
+  border-bottom: 1px solid var(--ah-border) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aDh,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .btC {
+  background-color: var(--ah-surface-read) !important;
+  border-top: 1px solid var(--ah-border) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .T-I.J-J5-Ji.aoO {
+  background: var(--ah-cta-grad) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--ah-glow-cyan) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .T-I.J-J5-Ji.aoO:hover {
+  background: var(--ah-active-grad) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .bAw,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .brC-aT5-aOt-Jw,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) [role="complementary"] {
+  background-color: var(--ah-bg) !important;
+  border-left: 1px solid var(--ah-border-subtle) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .J-M,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .Kj-JD {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border: 1px solid var(--ah-border) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.58) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .J-N {
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .J-N-JT {
+  background-color: var(--ah-surface-hover) !important;
+  color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aeG,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aeG a,
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .md {
+  color: var(--ah-muted) !important;
+}
+
+html[data-ah-service="gmail"]:not([data-ah-theme="off"]) .aeG a:hover {
+  color: var(--ah-cyan) !important;
+}

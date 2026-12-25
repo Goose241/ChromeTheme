@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Hart Midnight Neon",
+  "version": "4.4.0",
+  "update_url": "https://www.allenhart.com/extensions/updates.xml",
+  "description": "Self-updating Midnight Neon theme suite for Gmail, Chat, Meet, Voice, YouTube, Reddit, Calendar, Drive, Docs, Keep, Search — plus Chrome browser theme controls.",
+  "permissions": ["storage", "alarms", "management", "nativeMessaging"],
+  "host_permissions": ["https://www.allenhart.com/*"],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "icons": {
+    "16": "icons/heart-full-16.png",
+    "48": "icons/heart-full-48.png",
+    "128": "icons/heart-full-128.png"
+  },
+  "action": {
+    "default_title": "Hart Midnight Neon",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/heart-full-16.png",
+      "48": "icons/heart-full-48.png",
+      "128": "icons/heart-full-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.google.com/*",
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://www.reddit.com/*",
+        "https://old.reddit.com/*",
+        "https://sh.reddit.com/*"
+      ],
+      "exclude_matches": [
+        "https://accounts.google.com/*",
+        "https://myaccount.google.com/*",
+        "https://pay.google.com/*",
+        "https://payments.google.com/*",
+        "https://chromewebstore.google.com/*"
+      ],
+      "css": [
+        "styles/google-core.css",
+        "styles/allenhart-gmail.css",
+        "styles/chat-meet.css",
+        "styles/workspace-apps.css",
+        "styles/youtube.css",
+        "styles/reddit.css"
+      ],
+      "js": ["scripts/content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

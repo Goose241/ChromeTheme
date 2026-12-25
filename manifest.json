@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Hart Midnight Neon — Chrome Theme",
+  "version": "1.0.6",
+  "update_url": "https://www.allenhart.com/extensions/updates.xml",
+  "description": "Deep midnight navy Chrome browser theme with electric cyan, cobalt, and hot magenta accents by allenhart.com.",
+  "icons": {
+    "16": "images/heart-full-16.png",
+    "48": "images/heart-full-48.png",
+    "128": "images/heart-full-128.png"
+  },
+  "theme": {
+    "images": {
+      "theme_frame": "images/theme_frame.png",
+      "theme_frame_inactive": "images/theme_frame_inactive.png",
+      "theme_frame_incognito": "images/theme_frame_incognito.png",
+      "theme_toolbar": "images/theme_toolbar.png",
+      "theme_ntp_background": "images/theme_ntp_background.png"
+    },
+    "colors": {
+      "frame": [5, 8, 18],
+      "frame_inactive": [6, 10, 22],
+      "frame_incognito": [13, 7, 24],
+      "frame_incognito_inactive": [10, 6, 19],
+      "toolbar": [29, 46, 82],
+      "toolbar_text": [238, 244, 255],
+      "toolbar_button_icon": [0, 217, 255],
+      "tab_text": [0, 229, 255],
+      "tab_background_text": [124, 145, 181],
+      "tab_background_text_inactive": [96, 117, 153],
+      "tab_background_text_incognito": [212, 120, 166],
+      "tab_background_text_incognito_inactive": [160, 96, 130],
+      "background_tab": [7, 11, 23],
+      "background_tab_inactive": [6, 10, 22],
+      "background_tab_incognito": [20, 11, 36],
+      "background_tab_incognito_inactive": [15, 8, 28],
+      "bookmark_text": [220, 231, 250],
+      "omnibox_background": [11, 19, 38],
+      "omnibox_text": [238, 244, 255],
+      "ntp_background": [8, 13, 26],
+      "ntp_text": [238, 244, 255],
+      "ntp_link": [0, 217, 255],
+      "ntp_header": [15, 23, 43]
+    },
+    "tints": {
+      "buttons": [0.525, 0.95, 0.56],
+      "frame_inactive": [-1, 0.35, 0.42]
+    },
+    "properties": {
+      "ntp_background_alignment": "top",
+      "ntp_background_repeat": "no-repeat",
+      "ntp_logo_alternate": 1
+    }
+  }
+}

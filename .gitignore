@@ -1,0 +1,12 @@
+﻿# Private RSA signing keys (NEVER commit)
+.keys/
+*.pem
+*.key
+
+# Local build / cache artifacts
+Cached Theme.pak
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

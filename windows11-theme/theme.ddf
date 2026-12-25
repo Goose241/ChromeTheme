@@ -1,0 +1,14 @@
+.OPTION EXPLICIT
+.Set CabinetNameTemplate=allenhart-midnight-neon.deskthemepack
+.Set DiskDirectoryTemplate=..\dist
+.Set CompressionType=MSZIP
+.Set MaxDiskSize=0
+.Set Cabinet=on
+.Set Compress=on
+.Set InfFileName=NUL
+.Set RptFileName=NUL
+
+allenhart-midnight-neon.theme allenhart-midnight-neon.theme
+DesktopBackground\01-midnight-neon-emblem.jpg DesktopBackground\01-midnight-neon-emblem.jpg
+DesktopBackground\02-midnight-neon-horizon.jpg DesktopBackground\02-midnight-neon-horizon.jpg
+DesktopBackground\03-midnight-neon-matrix.jpg DesktopBackground\03-midnight-neon-matrix.jpg

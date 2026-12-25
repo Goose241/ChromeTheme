@@ -1,0 +1,10 @@
+{
+  "name": "com.allenhart.midnight_neon",
+  "description": "Hart Midnight Neon local Chrome Theme updater",
+  "path": "C:\\Users\\me\\OneDrive\\Documents\\AntiGravity\\ChromeTheme\\scripts\\native-updater.cmd",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://lfhcnjkdbbpcbncpofmieaikpknfhdob/",
+    "chrome-extension://pacmfimmkdmghagjlhjkpinfieccdcbj/"
+  ]
+}

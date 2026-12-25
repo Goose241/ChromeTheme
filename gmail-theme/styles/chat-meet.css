@@ -1,0 +1,314 @@
+/* ============================================================================
+   allenhart.com — Midnight Neon for Google Chat & Google Meet
+   Applies to both standalone (chat.google.com / meet.google.com)
+   AND embedded Chat/Meet views inside Gmail (all_frames: true).
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. Shared Chat & Meet Base Canvas & High-Contrast Text Guardrails
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]),
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]),
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) body {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text) !important;
+  font-family: var(--ah-sans);
+}
+
+/* Override light Wiz & Material containers that hardcode white/off-white */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) c-wiz,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) c-wiz {
+  background-color: transparent !important;
+  color: var(--ah-text) !important;
+}
+
+/* Ensure headings, message text, and standard labels stay high-contrast */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) h1,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) h2,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) h3,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) h4,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) h1,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) h2,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) h3,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) h4 {
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) a,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) a {
+  color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) a:hover,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) a:hover {
+  color: var(--ah-cyan-light) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Google Chat — Standalone & Embedded in Gmail
+   ---------------------------------------------------------------------------- */
+/* Main conversation surface & sidebars */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="main"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="region"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) main {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="navigation"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="complementary"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) aside {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text-soft) !important;
+  border-color: var(--ah-border) !important;
+}
+
+/* Chat conversation header & dividers */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="main"] > header,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="main"] [role="banner"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="tablist"] {
+  background-color: var(--ah-header-solid) !important;
+  border-bottom: 1px solid var(--ah-border) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Chat Tabs (Chat / Shared / Tasks) */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="tab"] {
+  color: var(--ah-muted) !important;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="tab"][aria-selected="true"] {
+  color: var(--ah-cyan) !important;
+}
+
+/* Chat Conversation List Items (DMs, Spaces, Home) */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="listitem"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="treeitem"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="row"] {
+  color: var(--ah-text-soft) !important;
+  border-color: var(--ah-border-subtle) !important;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="listitem"]:hover,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="treeitem"]:hover,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="row"]:hover {
+  background-color: var(--ah-surface-hover) !important;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="listitem"][aria-selected="true"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="treeitem"][aria-selected="true"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="listitem"][aria-current="page"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="treeitem"][aria-current="page"] {
+  background: linear-gradient(90deg, rgba(0, 217, 255, 0.20) 0%, rgba(59, 130, 246, 0.18) 65%, rgba(255, 42, 133, 0.16) 100%) !important;
+  box-shadow: inset 3px 0 0 var(--ah-cyan) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Message Text, Bubbles, Code Blocks & Quoted Replies */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [data-message-id],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="article"] {
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [data-message-id] span,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [data-message-id] div,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [data-message-id] p {
+  color: inherit;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) pre,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) code {
+  background-color: var(--ah-header-solid) !important;
+  color: var(--ah-cyan-light) !important;
+  border: 1px solid var(--ah-border) !important;
+  border-radius: 6px !important;
+}
+
+/* Message Composer Input Bar — keep inner editable area seamless inside the outer rounded pill */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="textbox"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [contenteditable="true"] {
+  background-color: transparent !important;
+  color: var(--ah-text) !important;
+  caret-color: var(--ah-cyan) !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="textbox"]:focus,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="textbox"]:focus-visible,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [contenteditable="true"]:focus,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [contenteditable="true"]:focus-visible {
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) textarea,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) input[type="text"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) input[type="search"] {
+  background-color: var(--ah-surface-alt) !important;
+  color: var(--ah-text) !important;
+  caret-color: var(--ah-cyan) !important;
+  border-color: var(--ah-border) !important;
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) input::placeholder,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) textarea::placeholder,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [data-placeholder]::before {
+  color: var(--ah-muted) !important;
+}
+
+/* Chat Action Icons & Buttons */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) button,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="button"] {
+  color: var(--ah-text-soft);
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) svg {
+  fill: currentColor;
+}
+
+/* Chat Embedded inside Gmail (including minimized & restored floating mini-chat popouts) */
+html[data-ah-service="chat"][data-ah-embedded="true"]:not([data-ah-theme="off"]),
+html[data-ah-service="chat"][data-ah-embedded="true"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="chat"][data-ah-embedded="true"]:not([data-ah-theme="off"]) c-wiz,
+html[data-ah-service="chat"][data-ah-embedded="true"]:not([data-ah-theme="off"]) c-wiz > div,
+html[data-ah-service="chat"][data-ah-embedded="true"]:not([data-ah-theme="off"]) [role="dialog"],
+html[data-ah-service="chat"][data-ah-embedded="true"]:not([data-ah-theme="off"]) [role="main"] {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Catch hardcoded light Material / Wiz cards, bubbles, chips, popovers & date dividers in Chat */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="log"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="feed"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="grid"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="group"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="tooltip"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="status"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="alert"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) table,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) td,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) form {
+  background-color: transparent;
+  color: var(--ah-text);
+}
+
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: rgb(255, 255, 255)"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color:rgb(255,255,255)"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: #fff" i],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color:#fff" i],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: white" i],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background: #fff" i],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background:#fff" i],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background: white" i],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background: rgb(255, 255, 255)"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: rgb(248"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: rgb(245"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: rgb(240"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: rgb(232"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: rgb(233"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: rgb(225"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: rgb(221"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: rgb(211"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [style*="background-color: rgb(194"] {
+  background-color: var(--ah-surface-alt) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Chat message cards / quoted replies / chips / composer pill wrappers */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [data-topic-id],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [data-p],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="dialog"] > div,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="menu"] > div {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Protect Chat buttons that use bright cyan fill so their text stays dark & legible */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) button[style*="rgb(0, 217, 255)"],
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) [role="button"][style*="rgb(0, 217, 255)"] {
+  color: #041322 !important;
+}
+
+/* ----------------------------------------------------------------------------
+   3. Google Meet — Standalone & Embedded in Gmail
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) [role="main"],
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) main,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) [role="region"] {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Meet Lobby & Meeting List Cards */
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) [role="list"],
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) [role="listitem"],
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) [role="complementary"],
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) aside {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+}
+
+/* Meet Editorial Headings (matches allenhart.com hero serif) */
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) h1 {
+  font-family: var(--ah-serif) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Meet Text Inputs ("Enter a code or link") */
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) input[type="text"],
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) input[type="search"],
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) textarea {
+  background-color: var(--ah-surface-alt) !important;
+  color: var(--ah-text) !important;
+  border: 1px solid var(--ah-border) !important;
+  caret-color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) input[type="text"]:focus,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) textarea:focus {
+  border-color: var(--ah-cyan) !important;
+  box-shadow: var(--ah-glow-cyan) !important;
+}
+
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) input::placeholder,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) textarea::placeholder {
+  color: var(--ah-muted) !important;
+}
+
+/* Meet Primary Buttons ("New meeting", "Join now") */
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) button[data-mdc-dialog-action="ok"],
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) button[jsname="oI7Fj"],
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) button[jsname="Qx7uuf"] {
+  background: var(--ah-cta-grad) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(77, 232, 255, 0.45) !important;
+  box-shadow: var(--ah-glow-cyan) !important;
+}
+
+/* Secondary text & icons inside Meet */
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) p,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) span,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) label {
+  color: inherit;
+}
+
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) [role="button"],
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) button {
+  color: var(--ah-text);
+}
+
+/* Protect live video feeds, avatars, and canvases completely */
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) img,
+html[data-ah-service="chat"]:not([data-ah-theme="off"]) video,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) img,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) video,
+html[data-ah-service="meet"]:not([data-ah-theme="off"]) canvas {
+  filter: none !important;
+  background-color: transparent;
+}

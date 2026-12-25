@@ -1,0 +1,470 @@
+/* ============================================================================
+   allenhart.com — Midnight Neon for Google Workspace Apps & Search
+   Covers: Calendar, Drive, Docs/Sheets/Slides, Keep, Tasks, Contacts, Search
+   Plus universal contrast guardrails for dynamic Wiz surfaces.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   0. Runtime Contrast & Light-Surface Guardrails (set by content.js on
+      dynamic Wiz panes like Chat, Meet, Calendar, Keep, Tasks, Contacts)
+   ---------------------------------------------------------------------------- */
+html[data-ah-service]:not([data-ah-theme="off"]) [data-ah-bg="surface"] {
+  background: var(--ah-surface) !important;
+  background-image: none !important;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) [data-ah-bg="surface-alt"] {
+  background: var(--ah-surface-alt) !important;
+  background-image: none !important;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) [data-ah-fg="text"] {
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) [data-ah-fg="muted"] {
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) [data-ah-fg="dark"] {
+  color: #0f172a !important;
+}
+
+/* ----------------------------------------------------------------------------
+   1. Google Calendar (calendar.google.com + Gmail Sidepanel)
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="calendar"]:not([data-ah-theme="off"]),
+html[data-ah-service="calendar"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="calendar"]:not([data-ah-theme="off"]) [role="main"],
+html[data-ah-service="calendar"]:not([data-ah-theme="off"]) [role="grid"] {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="calendar"]:not([data-ah-theme="off"]) [role="grid"] {
+  background-color: var(--ah-surface) !important;
+  border-color: var(--ah-border) !important;
+}
+
+html[data-ah-service="calendar"]:not([data-ah-theme="off"]) [role="gridcell"],
+html[data-ah-service="calendar"]:not([data-ah-theme="off"]) [role="columnheader"],
+html[data-ah-service="calendar"]:not([data-ah-theme="off"]) [role="rowheader"] {
+  border-color: var(--ah-border) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+/* Calendar "+ Create" button */
+html[data-ah-service="calendar"]:not([data-ah-theme="off"]) button[aria-label="Create"],
+html[data-ah-service="calendar"]:not([data-ah-theme="off"]) [data-testid="create-button"] {
+  background: var(--ah-cta-grad) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(77, 232, 255, 0.45) !important;
+  box-shadow: var(--ah-glow-cyan) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Google Drive (drive.google.com)
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="drive"]:not([data-ah-theme="off"]),
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) .a-s-tb-sc-Ja,
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) .a-qc-La {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) [role="main"],
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) .a-s-tb-pa,
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) .a-Da-Ul {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+}
+
+/* Drive "+ New" CTA */
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) button[guidedhelpid="new_menu_button"] {
+  background: var(--ah-cta-grad) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(77, 232, 255, 0.45) !important;
+  box-shadow: var(--ah-glow-cyan) !important;
+}
+
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) [role="row"]:hover,
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) [role="gridcell"]:hover {
+  background-color: var(--ah-surface-hover) !important;
+}
+
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) [role="row"][aria-selected="true"],
+html[data-ah-service="drive"]:not([data-ah-theme="off"]) [role="treeitem"][aria-selected="true"] {
+  background-color: var(--ah-cyan-soft) !important;
+  color: var(--ah-cyan-light) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   3. Google Docs / Sheets / Slides / Forms (docs.google.com)
+      Themes the outer chrome, menus, toolbars, and workspace backdrop while
+      keeping the document page / sheet cells / slide canvas crisp & legible!
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="docs"]:not([data-ah-theme="off"]),
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-chrome,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-header,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .docs-titlebar-container {
+  background-color: var(--ah-header-solid) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-chrome {
+  border-bottom: 2px solid transparent !important;
+  border-image: var(--ah-spectrum) 1 !important;
+}
+
+/* Document title input */
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) input.docs-title-input {
+  background-color: transparent !important;
+  color: var(--ah-text) !important;
+  font-family: var(--ah-serif) !important;
+}
+
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) input.docs-title-input:hover,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) input.docs-title-input:focus {
+  background-color: var(--ah-surface-alt) !important;
+  border-color: var(--ah-cyan) !important;
+}
+
+/* Menu bar & Main Toolbar */
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-menubar .menu-button {
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-menubar .menu-button:hover {
+  background-color: var(--ah-surface-hover) !important;
+  color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-toolbar-wrapper,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .docs-main-toolbars {
+  background-color: var(--ah-surface) !important;
+  border-color: var(--ah-border) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-toolbar-wrapper .goog-toolbar-button-inner-box,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-toolbar-wrapper .goog-toolbar-combo-button-caption,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-toolbar-wrapper .goog-toolbar-menu-button-caption {
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-toolbar-wrapper .docs-icon-img {
+  filter: brightness(0) invert(0.88);
+}
+
+/* Share CTA button */
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-titlebar-share-client-button .jfk-button-action,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .docs-titlebar-share-button {
+  background: var(--ah-cta-grad) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--ah-glow-cyan) !important;
+}
+
+/* Dark midnight workspace backdrop behind the crisp white document page */
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) #docs-editor,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .kix-appview-editor,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .punch-filmstrip-scroll,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .navigation-widget {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+/* Docs/Sheets/Slides Home Screen (Template Gallery & Recent Docs) */
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .docs-homescreen-gb-container,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .docs-homescreen-templates-templateview-metadata,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .docs-homescreen-grid-item {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+}
+
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .docs-homescreen-templates-templateview-title,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .docs-homescreen-grid-item-title,
+html[data-ah-service="docs"]:not([data-ah-theme="off"]) .docs-homescreen-item-section-header {
+  color: var(--ah-text) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   4. Google Keep, Tasks & Contacts (Standalone + Gmail Right Companion Panel)
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="keep"]:not([data-ah-theme="off"]),
+html[data-ah-service="keep"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="tasks"]:not([data-ah-theme="off"]),
+html[data-ah-service="tasks"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="contacts"]:not([data-ah-theme="off"]),
+html[data-ah-service="contacts"]:not([data-ah-theme="off"]) body {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="keep"]:not([data-ah-theme="off"]) .IZ65Hb-n0tgWb,
+html[data-ah-service="keep"]:not([data-ah-theme="off"]) .IZ65Hb-TBnied {
+  background-color: var(--ah-surface) !important;
+  border: 1px solid var(--ah-border) !important;
+  color: var(--ah-text) !important;
+  border-radius: 12px !important;
+}
+
+html[data-ah-service="keep"]:not([data-ah-theme="off"]) .IZ65Hb-TBnied:hover {
+  border-color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="tasks"]:not([data-ah-theme="off"]) [role="main"],
+html[data-ah-service="contacts"]:not([data-ah-theme="off"]) [role="main"] {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   5. Google Search (www.google.com — homepage & /search)
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="search"]:not([data-ah-theme="off"]),
+html[data-ah-service="search"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #main,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #cnt,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #rcnt,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #center_col,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) .sfbg {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Search Top Sticky Header with signature 2px spectrum bar */
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #searchform,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) .sfbg,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #hdtb {
+  background-color: var(--ah-header-solid) !important;
+  border-bottom: 1px solid var(--ah-border) !important;
+}
+
+html[data-ah-service="search"]:not([data-ah-theme="off"]) .RNNXgb,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) .aajZCb {
+  background-color: var(--ah-surface-alt) !important;
+  border: 1px solid var(--ah-border) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="search"]:not([data-ah-theme="off"]) .RNNXgb:focus-within {
+  border-color: var(--ah-cyan) !important;
+  box-shadow: var(--ah-glow-cyan) !important;
+}
+
+html[data-ah-service="search"]:not([data-ah-theme="off"]) textarea[name="q"],
+html[data-ah-service="search"]:not([data-ah-theme="off"]) input[name="q"] {
+  color: var(--ah-text) !important;
+  caret-color: var(--ah-cyan) !important;
+}
+
+/* Result titles (Cyan), Visited (Magenta Ink), Snippets (Soft Ice) */
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #search a h3,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) a h3 {
+  color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #search a:visited h3 {
+  color: var(--ah-magenta-ink) !important;
+}
+
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #search .VwiC3b,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #search span,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #rhs {
+  color: var(--ah-text-soft);
+}
+
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #rhs .kp-wholepage,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) .g-blk,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) #fbar,
+html[data-ah-service="search"]:not([data-ah-theme="off"]) footer {
+  background-color: var(--ah-surface) !important;
+  border-color: var(--ah-border) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   6. Google Voice (voice.google.com — Calls, Messages, Voicemail & Dialpad)
+   ---------------------------------------------------------------------------- */
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) {
+  --mat-app-background-color: #080d1a !important;
+  --mat-app-text-color: #eef4ff !important;
+  --mat-sidenav-container-background-color: #080d1a !important;
+  --mat-sidenav-content-background-color: #080d1a !important;
+  --mat-sidenav-container-text-color: #eef4ff !important;
+  --mat-toolbar-container-background-color: #070b17 !important;
+  --mat-toolbar-container-text-color: #eef4ff !important;
+  --mat-menu-container-color: #0f172b !important;
+  --mat-menu-item-label-text-color: #eef4ff !important;
+  --mdc-dialog-container-color: #0f172b !important;
+  --mdc-dialog-subhead-color: #eef4ff !important;
+  --mdc-dialog-supporting-text-color: #cedbf0 !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]),
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) body,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) mat-sidenav-container,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) mat-sidenav-content,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-root,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-account-view {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text) !important;
+  font-family: var(--ah-sans);
+}
+
+/* Left Navigation Rail */
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) mat-sidenav,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-nav-menu,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) [role="navigation"] {
+  background-color: var(--ah-header-solid) !important;
+  border-right: 1px solid var(--ah-border) !important;
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-nav-menu [aria-selected="true"],
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-nav-menu [aria-current="page"],
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-nav-menu .active {
+  background: var(--ah-cyan-soft) !important;
+  color: var(--ah-cyan) !important;
+  box-shadow: inset 3px 0 0 var(--ah-cyan) !important;
+}
+
+/* Conversation / Call / Voicemail Thread List */
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-thread-list,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-inbox-summary,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-thread-details,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-message-list,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-call-sidebar,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) [role="main"] {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-thread-item,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) [role="listitem"] {
+  background-color: var(--ah-surface-read) !important;
+  color: var(--ah-text-soft) !important;
+  border-bottom: 1px solid var(--ah-border-subtle) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-thread-item:hover,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) [role="listitem"]:hover {
+  background-color: var(--ah-surface-hover) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-thread-item[aria-selected="true"],
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-thread-item .selected,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) [role="listitem"][aria-selected="true"] {
+  background: linear-gradient(90deg, rgba(0, 217, 255, 0.20) 0%, rgba(59, 130, 246, 0.18) 65%, rgba(255, 42, 133, 0.16) 100%) !important;
+  box-shadow: inset 3px 0 0 var(--ah-cyan) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Message Header, SMS Composer & Inputs */
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-thread-details-header,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-message-entry,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-recipient-picker {
+  background-color: var(--ah-header-solid) !important;
+  border-color: var(--ah-border) !important;
+  color: var(--ah-text) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) textarea,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) input[type="text"],
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) input[type="tel"],
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) input[type="search"],
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) [contenteditable="true"] {
+  background-color: var(--ah-surface-alt) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+  caret-color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) textarea:focus,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) input:focus {
+  border-color: var(--ah-cyan) !important;
+  box-shadow: var(--ah-glow-cyan) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-message-entry textarea,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-message-entry textarea:focus,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-message-entry [contenteditable="true"],
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-message-entry [contenteditable="true"]:focus {
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) textarea::placeholder,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) input::placeholder {
+  color: var(--ah-muted) !important;
+}
+
+/* SMS Message Bubbles (Incoming vs Outgoing) */
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-text-message-item .incoming,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-text-message-item .message-row:not(.outgoing) .content {
+  background-color: var(--ah-surface-alt) !important;
+  color: var(--ah-text) !important;
+  border: 1px solid var(--ah-border) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-text-message-item .outgoing .content,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-text-message-item .outgoing {
+  background-color: #163360 !important;
+  color: var(--ah-text) !important;
+  border: 1px solid rgba(0, 217, 255, 0.32) !important;
+}
+
+/* Right-Hand Dialpad / Keypad */
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-dialpad,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-keypad,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-make-call-panel {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border-left: 1px solid var(--ah-border) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-dialpad-key button,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-keypad button {
+  background-color: var(--ah-surface-alt) !important;
+  color: var(--ah-text) !important;
+  border: 1px solid var(--ah-border) !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-dialpad-key button:hover,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) gv-keypad button:hover {
+  background-color: var(--ah-surface-hover) !important;
+  border-color: var(--ah-cyan) !important;
+  color: var(--ah-cyan-light) !important;
+}
+
+/* Voice Icons, Links & Buttons */
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) a {
+  color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) mat-icon,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) .mat-icon {
+  color: var(--ah-text-soft);
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) button:hover mat-icon,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) button:hover .mat-icon {
+  color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) .cdk-overlay-pane .mat-mdc-menu-panel,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) .cdk-overlay-pane .mat-mdc-dialog-surface,
+html[data-ah-service="voice"]:not([data-ah-theme="off"]) .mat-menu-panel {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border: 1px solid var(--ah-border) !important;
+}

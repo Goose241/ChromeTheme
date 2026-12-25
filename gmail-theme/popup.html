@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hart Midnight Neon</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/heart-full-48.png" alt="Hart Midnight Neon" class="logo" width="32" height="32" />
+      <div>
+        <h1>Hart Midnight Neon</h1>
+        <p>Web &amp; Chrome Theme Suite</p>
+      </div>
+    </div>
+    <label class="switch" title="Master Theme Toggle">
+      <input type="checkbox" id="toggle-enabled" checked />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main class="content">
+    <section class="group">
+      <div class="group-header">
+        <span class="label">Themed Sites</span>
+        <span class="badge" id="service-count">All active</span>
+      </div>
+      <div class="services-grid" id="services-grid"></div>
+      <p class="help">Chat, Meet, Keep &amp; Tasks also apply automatically inside Gmail.</p>
+    </section>
+
+    <section class="group">
+      <div class="group-header">
+        <span class="label">Chrome Browser Theme</span>
+        <span class="badge" id="chrome-theme-badge">Checking…</span>
+      </div>
+      <p class="update-meta" id="chrome-theme-name">Inspecting active Chrome theme…</p>
+      <div class="chrome-theme-actions">
+        <button type="button" class="mini-btn" id="btn-chrome-update" style="display:none;">Update Theme</button>
+        <button type="button" class="mini-btn" id="btn-chrome-toggle" style="display:none;">Toggle</button>
+        <button type="button" class="mini-btn" id="btn-chrome-appearance">Appearance</button>
+        <a class="mini-btn" id="btn-chrome-install" href="https://www.allenhart.com/extensions/" target="_blank" rel="noopener" style="display:none;text-decoration:none;">Get Theme</a>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-header">
+        <span class="label">Gmail Email Body</span>
+        <span class="badge" id="body-hint">Dark canvas</span>
+      </div>
+      <div class="segmented" role="radiogroup" aria-label="Gmail Email Body Style">
+        <button type="button" class="seg-btn" data-body="midnight">Midnight</button>
+        <button type="button" class="seg-btn" data-body="crisp">Crisp Card</button>
+        <button type="button" class="seg-btn" data-body="adaptive">Adaptive</button>
+      </div>
+      <p class="help" id="body-desc">Matches Gmail's dark navy surface for plain text and dark-friendly emails.</p>
+    </section>
+
+    <section class="group">
+      <div class="group-header">
+        <span class="label">Neon Ambient Glow</span>
+      </div>
+      <div class="segmented two" role="radiogroup" aria-label="Neon Ambient Glow">
+        <button type="button" class="seg-btn" data-glow="full">Full Glow</button>
+        <button type="button" class="seg-btn" data-glow="subtle">Subtle</button>
+      </div>
+    </section>
+
+    <section class="group update-card">
+      <div class="update-row">
+        <div>
+          <span class="label">Self-Update</span>
+          <p class="update-meta" id="update-status">v4.4.0 &bull; Synced with allenhart.com</p>
+        </div>
+        <button type="button" class="mini-btn" id="btn-check-updates">Check</button>
+      </div>
+      <button type="button" id="btn-apply-update" class="update-banner hidden">
+        Update Now
+      </button>
+      <button type="button" id="btn-restart-chrome" class="update-banner cyan hidden">
+        Copy chrome://restart to Apply Theme
+      </button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Self-updates from <strong>allenhart.com</strong></span>
+    <span class="dot-spectrum" aria-hidden="true"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

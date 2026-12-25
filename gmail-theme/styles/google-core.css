@@ -1,0 +1,258 @@
+/* ============================================================================
+   allenhart.com — Midnight Neon Core Design Tokens & Material 3 Overrides
+   Shared across Gmail, Chat, Meet, Calendar, Drive, Docs, Keep, Tasks,
+   Contacts, and Google Search (including embedded iframes).
+   ============================================================================ */
+
+html[data-ah-service]:not([data-ah-theme="off"]),
+html[data-ah-service]:not([data-ah-theme="off"]) body,
+html[data-ah-service]:not([data-ah-theme="off"]) c-wiz,
+html[data-ah-service]:not([data-ah-theme="off"]) [role="dialog"],
+html[data-ah-service]:not([data-ah-theme="off"]) [role="menu"] {
+  /* allenhart.com tokens */
+  --ah-bg: #080d1a;
+  --ah-header-bg: rgba(7, 11, 23, 0.96);
+  --ah-header-solid: #070b17;
+  --ah-surface: #0f172b;
+  --ah-surface-read: #0c1324;
+  --ah-surface-unread: #13203d;
+  --ah-surface-alt: #16223d;
+  --ah-surface-hover: #1d2e52;
+  --ah-cyan: #00d9ff;
+  --ah-cyan-bright: #00e5ff;
+  --ah-cyan-light: #4de8ff;
+  --ah-cyan-soft: rgba(0, 217, 255, 0.14);
+  --ah-cobalt: #3b82f6;
+  --ah-cobalt-deep: #2563eb;
+  --ah-magenta: #ff2a85;
+  --ah-magenta-hover: #ff4fa0;
+  --ah-magenta-soft: rgba(255, 42, 133, 0.16);
+  --ah-magenta-ink: #ff85bc;
+  --ah-text: #eef4ff;
+  --ah-text-soft: #cedbf0;
+  --ah-muted: #93a7c8;
+  --ah-border: #1e3156;
+  --ah-border-subtle: rgba(147, 167, 200, 0.18);
+  --ah-spectrum: linear-gradient(90deg, #00e5ff 0%, #3b82f6 50%, #ff2a85 100%);
+  --ah-cta-grad: linear-gradient(135deg, #00c6ff 0%, #2563eb 100%);
+  --ah-active-grad: linear-gradient(135deg, #00c6ff 0%, #2563eb 55%, #ff2a85 100%);
+  --ah-magenta-grad: linear-gradient(135deg, #ff2a85 0%, #c026d3 100%);
+  --ah-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --ah-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ah-glow-cyan: 0 0 18px rgba(0, 217, 255, 0.25);
+  --ah-glow-magenta: 0 0 18px rgba(255, 42, 133, 0.24);
+
+  /* Google Material 3 (GM3) System Color Overrides */
+  --gm3-sys-color-background: #080d1a !important;
+  --gm3-sys-color-on-background: #eef4ff !important;
+  --gm3-sys-color-surface: #0f172b !important;
+  --gm3-sys-color-surface-dim: #070b17 !important;
+  --gm3-sys-color-surface-bright: #1d2e52 !important;
+  --gm3-sys-color-surface-tint: #00d9ff !important;
+  --gm3-sys-color-surface-container-lowest: #070b17 !important;
+  --gm3-sys-color-surface-container-low: #0c1324 !important;
+  --gm3-sys-color-surface-container: #0f172b !important;
+  --gm3-sys-color-surface-container-high: #16223d !important;
+  --gm3-sys-color-surface-container-highest: #1d2e52 !important;
+  --gm3-sys-color-surface-variant: #16223d !important;
+  --gm3-sys-color-on-surface: #eef4ff !important;
+  --gm3-sys-color-on-surface-variant: #cedbf0 !important;
+  --gm3-sys-color-on-surface-rgb: 238, 244, 255 !important;
+  --gm3-sys-color-primary: #00d9ff !important;
+  --gm3-sys-color-on-primary: #041322 !important;
+  --gm3-sys-color-primary-container: #132a4f !important;
+  --gm3-sys-color-on-primary-container: #9ceeff !important;
+  --gm3-sys-color-secondary: #3b82f6 !important;
+  --gm3-sys-color-on-secondary: #ffffff !important;
+  --gm3-sys-color-secondary-container: #16223d !important;
+  --gm3-sys-color-on-secondary-container: #eef4ff !important;
+  --gm3-sys-color-tertiary: #ff2a85 !important;
+  --gm3-sys-color-on-tertiary: #ffffff !important;
+  --gm3-sys-color-tertiary-container: #3a1230 !important;
+  --gm3-sys-color-on-tertiary-container: #ffd6e8 !important;
+  --gm3-sys-color-outline: #2b4270 !important;
+  --gm3-sys-color-outline-variant: #1e3156 !important;
+  --gm3-sys-color-inverse-surface: #eef4ff !important;
+  --gm3-sys-color-inverse-on-surface: #080d1a !important;
+  --gm3-sys-color-inverse-primary: #0284c7 !important;
+  --gm3-sys-color-error: #ff4fa0 !important;
+  --gm3-sys-color-on-error: #080d1a !important;
+  --gm3-sys-color-error-container: #4a1230 !important;
+  --gm3-sys-color-on-error-container: #ffd6e8 !important;
+  --gm3-sys-color-shadow: #000000 !important;
+  --gm3-sys-color-scrim: #000000 !important;
+
+  /* Material 2 / Legacy Google Workspace Variables */
+  --mdc-theme-primary: #00d9ff !important;
+  --mdc-theme-on-primary: #041322 !important;
+  --mdc-theme-secondary: #ff2a85 !important;
+  --mdc-theme-surface: #0f172b !important;
+  --mdc-theme-background: #080d1a !important;
+  --mdc-theme-on-surface: #eef4ff !important;
+  --mdc-theme-text-primary-on-background: #eef4ff !important;
+  --mdc-theme-text-secondary-on-background: #cedbf0 !important;
+  --mdc-theme-text-hint-on-background: #93a7c8 !important;
+  --mdc-theme-text-icon-on-background: #cedbf0 !important;
+  --dt-background: #080d1a !important;
+  --dt-surface: #0f172b !important;
+  --dt-surface-variant: #16223d !important;
+  --dt-on-surface: #eef4ff !important;
+  --dt-on-surface-secondary: #cedbf0 !important;
+  --dt-outline: #1e3156 !important;
+  --dt-primary: #00d9ff !important;
+  --dt-on-primary: #041322 !important;
+  --dt-primary-container: #132a4f !important;
+  --dt-on-primary-container: #9ceeff !important;
+  --dt-secondary-container: #16223d !important;
+  --dt-on-secondary-container: #eef4ff !important;
+
+  /* Additional Google Chat / Workspace GM3 Component Tokens */
+  --gm-hairlinebutton-outline-color: #1e3156 !important;
+  --gm-colortextbutton-ink-color: #00d9ff !important;
+  --gm3-filled-tonal-button-container-color: #16223d !important;
+  --gm3-filled-tonal-button-label-text-color: #eef4ff !important;
+  --gm3-elevated-button-container-color: #16223d !important;
+  --gm3-elevated-button-label-text-color: #eef4ff !important;
+  --gm3-outlined-button-label-text-color: #eef4ff !important;
+  --gm3-outlined-button-outline-color: #1e3156 !important;
+  --gm3-text-button-label-text-color: #00d9ff !important;
+  --gm3-icon-button-icon-color: #cedbf0 !important;
+  --gm3-fab-container-color: #16223d !important;
+  --gm3-fab-label-text-color: #eef4ff !important;
+  --gm3-chip-container-color: #16223d !important;
+  --gm3-chip-label-text-color: #eef4ff !important;
+  --gm3-chip-outline-color: #1e3156 !important;
+  --gm3-menu-container-color: #0f172b !important;
+  --gm3-dialog-container-color: #0f172b !important;
+  --gm3-card-elevated-container-color: #0f172b !important;
+  --gm3-card-filled-container-color: #16223d !important;
+  --gm3-card-outlined-container-color: #0f172b !important;
+  --gm3-text-field-filled-container-color: #16223d !important;
+  --gm3-text-field-filled-input-text-color: #eef4ff !important;
+  --gm3-text-field-outlined-input-text-color: #eef4ff !important;
+  --color-background: #080d1a !important;
+  --color-surface: #0f172b !important;
+  --color-surface-variant: #16223d !important;
+  --color-on-surface: #eef4ff !important;
+  --color-on-surface-variant: #cedbf0 !important;
+
+  color-scheme: dark;
+}
+
+html[data-ah-service][data-ah-glow="subtle"]:not([data-ah-theme="off"]) {
+  --ah-glow-cyan: 0 0 8px rgba(0, 217, 255, 0.12);
+  --ah-glow-magenta: 0 0 8px rgba(255, 42, 133, 0.12);
+}
+
+/* Base Canvas */
+html[data-ah-service]:not([data-ah-theme="off"]),
+html[data-ah-service]:not([data-ah-theme="off"]) body {
+  background-color: var(--ah-bg) !important;
+  color: var(--ah-text) !important;
+}
+
+/* Universal Google Header Banner (Top-level apps) */
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-embedded="true"]) header[role="banner"],
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-embedded="true"]) .gb_Ma,
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-embedded="true"]) .gb_Pa,
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-embedded="true"]) .gb_Kd,
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-embedded="true"]) .gb_Id {
+  background-color: var(--ah-header-solid) !important;
+  background-image: none !important;
+  color: var(--ah-text) !important;
+  position: relative;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-embedded="true"]) header[role="banner"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ah-spectrum);
+  box-shadow: 0 1px 12px rgba(0, 217, 255, 0.35);
+  pointer-events: none;
+  z-index: 20;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) header[role="banner"] svg {
+  color: var(--ah-text-soft) !important;
+  fill: currentColor;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) header[role="banner"] button:hover svg,
+html[data-ah-service]:not([data-ah-theme="off"]) header[role="banner"] a:hover svg {
+  color: var(--ah-cyan) !important;
+}
+
+/* Universal Google Search Bar inside Workspace apps
+   Use 24px radius (NOT 999px) so expanded autocomplete dropdowns stay a sleek rounded card, not a giant oval! */
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-service="search"]) form[role="search"] {
+  background-color: var(--ah-surface-alt) !important;
+  border: 1px solid var(--ah-border) !important;
+  border-radius: 24px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-service="search"]) form[role="search"] table,
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-service="search"]) form[role="search"] .gssb_c,
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-service="search"]) form[role="search"] .gssb_e {
+  border-radius: 0 0 22px 22px !important;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]):not([data-ah-service="search"]) form[role="search"]:focus-within {
+  background-color: var(--ah-surface) !important;
+  border-color: var(--ah-cyan) !important;
+  box-shadow: var(--ah-glow-cyan) !important;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) form[role="search"] input {
+  color: var(--ah-text) !important;
+  caret-color: var(--ah-cyan) !important;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) form[role="search"] input::placeholder {
+  color: var(--ah-muted) !important;
+}
+
+/* Universal Menus, Dialogs, Listboxes */
+html[data-ah-service]:not([data-ah-theme="off"]) [role="menu"],
+html[data-ah-service]:not([data-ah-theme="off"]) [role="listbox"],
+html[data-ah-service]:not([data-ah-theme="off"]) [role="dialog"]:not(.kix-appview-editor-container) {
+  background-color: var(--ah-surface) !important;
+  color: var(--ah-text) !important;
+  border-color: var(--ah-border) !important;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) [role="menuitem"],
+html[data-ah-service]:not([data-ah-theme="off"]) [role="option"] {
+  color: var(--ah-text-soft) !important;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) [role="menuitem"]:hover,
+html[data-ah-service]:not([data-ah-theme="off"]) [role="option"]:hover,
+html[data-ah-service]:not([data-ah-theme="off"]) [role="option"][aria-selected="true"] {
+  background-color: var(--ah-surface-hover) !important;
+  color: var(--ah-cyan) !important;
+}
+
+/* Custom Midnight Neon Scrollbars */
+html[data-ah-service]:not([data-ah-theme="off"]) ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) ::-webkit-scrollbar-track {
+  background: var(--ah-bg);
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) ::-webkit-scrollbar-thumb {
+  background: var(--ah-border);
+  border-radius: 999px;
+  border: 2px solid var(--ah-bg);
+}
+
+html[data-ah-service]:not([data-ah-theme="off"]) ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--ah-cyan), var(--ah-magenta));
+}
